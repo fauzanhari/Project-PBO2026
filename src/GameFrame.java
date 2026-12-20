@@ -11,9 +11,9 @@ public class GameFrame extends JFrame {
     private String currentUsername;
 
     private LoginPanel loginPanel = new LoginPanel(this);
-    // private MenuPanel menuPanel = new MenuPanel(this);
-    // private BoardPanel boardPanel = new BoardPanel(this);
-    // private LeaderboardPanel leaderboardPanel = new LeaderboardPanel(this);
+    private MenuPanel menuPanel = new MenuPanel(this);
+    private BoardPanel boardPanel = new BoardPanel(this);
+    private LeaderboardPanel leaderboardPanel = new LeaderboardPanel(this);
 
     public GameFrame() {
         setTitle("UNO Game");
@@ -21,15 +21,18 @@ public class GameFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         mainPanel.add(loginPanel, "LOGIN");
-        // mainPanel.add(menuPanel, "MENU");
-        // mainPanel.add(boardPanel, "BOARD");
-        // mainPanel.add(leaderboardPanel, "LEADERBOARD");
+        mainPanel.add(menuPanel, "MENU");
+        mainPanel.add(boardPanel, "BOARD");
+        mainPanel.add(leaderboardPanel, "LEADERBOARD");
         add(mainPanel);
         showPage("LOGIN");
     }
 
     public void showPage(String name) {
-
+        if (name.equals("LEADERBOARD")) {
+            leaderboardPanel.loadData();
+        }
+        cardLayout.show(mainPanel, name);
     }
 
     public void setCurrentUser(Integer userId, String username) {
@@ -42,18 +45,31 @@ public class GameFrame extends JFrame {
     }
 
     public void startGame(int botCount) {
-
+        List<Player> players = new ArrayList<>();
+        players.add(new HumanPlayer(currentUsername, currentUserId));
+        for (int i = 1; i <= botCount; i++) {
+            players.add(new BotPlayer("Bot " + i));
+        }
+        game = new Game(players);
+        game.start();
+        boardPanel.setGame(game);
+        showPage("BOARD");
     }
 
     public void refreshView() {
-
+        boardPanel.updateBoard();
     }
 
     public void runBotTurn() {
-
+        if (!game.isGameOver() && game.getCurrentPlayer() instanceof BotPlayer) {
+            new BotTurnWorker(game, this).execute();
+        }
     }
 
     public void saveResult() {
-
+        Player pemenang = game.getWinner();
+        JOptionPane.showMessageDialog(this, pemenang.getName() + " menang dengan " + game.calculateScore() + " poin!");
+        new SaveMatchWorker(game, new MatchDAO()).execute();
+        showPage("MENU");
     }
 }

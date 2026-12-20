@@ -53,7 +53,7 @@ public class LoginPanel extends JPanel implements ActionListener {
             if (id != null) {
                 frame.setCurrentUser(id, username);
                 fieldPassword.setText("");
-                System.out.println("Bisa login");
+                frame.showPage("MENU");
             } else {
                 JOptionPane.showMessageDialog(this, "Username atau password salah, atau database belum terhubung.");
             }
@@ -68,6 +68,7 @@ public class LoginPanel extends JPanel implements ActionListener {
             }
         } else if (e.getSource() == tombolTamu) {
             frame.setCurrentUser(null, "Tamu");
+            frame.showPage("MENU");
         }
     }
 }
