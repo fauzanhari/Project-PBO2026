@@ -11,7 +11,11 @@ public class CardView extends JComponent {
 
     public CardView(Card card) {
         this.card = card;
-        this.image = new ImageIcon(namaFile()).getImage();
+        String path = namaFile();
+        if (!new java.io.File(path).exists()) {
+            System.err.println("File kartu tidak ditemukan: " + new java.io.File(path).getAbsolutePath());
+        }
+        this.image = new ImageIcon(path).getImage();
         setPreferredSize(new Dimension(82, 128));
     }
 
@@ -35,9 +39,9 @@ public class CardView extends JComponent {
     }
 
     private String namaFile() {
-        String folder = "assets/cards/";
+        String folder = "assets/cards/individual/";
         if (card == null) {
-            return folder + "card_back.png";
+            return folder + "card back/card_back.png";
         }
         if (card instanceof WildCard) {
             return ((WildCard) card).isDrawFour() ? folder + "wild/4_plus.png" : folder + "wild/wild_card.png";
