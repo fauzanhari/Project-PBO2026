@@ -8,9 +8,6 @@ public class BotPlayer extends Player {
     public Card chooseCard(Card top, CardColor activeColor) {
         for (Card c : hand) {
             if (c.canPlayOn(top, activeColor)) {
-                if (hand.size() == 2) {
-                    sayUno();
-                }
                 return c;
             }
         }

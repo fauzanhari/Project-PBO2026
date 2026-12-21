@@ -10,37 +10,16 @@ public abstract class Player {
         this.name = name;
     }
 
-    public String getName() { 
-        return name; 
-    }
+    public String getName() { return name; }
+    public List<Card> getHand() { return hand; }
+    public void addCard(Card card) { if (card != null) hand.add(card); }
+    public void removeCard(Card card) { hand.remove(card); }
+    public int getHandSize() { return hand.size(); }
 
-    public List<Card> getHand() { 
-        return hand; 
-    }
-
-    public void addCard(Card card) { 
-        hand.add(card);   
-    }
-    
-    public void removeCard(Card card) { 
-        hand.remove(card); 
-    }
-    
-    public int getHandSize() { 
-        return hand.size(); 
-    }
-
-    public void sayUno() { 
-        saidUno = true; 
-    }
-
-    public boolean isSaidUno() { 
-        return saidUno; 
-    }
-    
-    public void resetUno() { 
-        saidUno = false; 
-    }
+    // dipanggil saat pemain menekan tombol UNO (bot memanggilnya sendiri)
+    public void sayUno() { saidUno = true; }
+    public boolean isSaidUno() { return saidUno; }
+    public void resetUno() { saidUno = false; }
 
     public abstract Card chooseCard(Card top, CardColor activeColor);
     public abstract CardColor chooseColor();

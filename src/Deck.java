@@ -36,6 +36,9 @@ public class Deck {
         if (drawPile.isEmpty()) {
             refillFromDiscard();
         }
+        if (drawPile.isEmpty()) {
+            return null;   // semua kartu sedang dipegang pemain, tidak ada yang bisa diambil
+        }
         return drawPile.remove(drawPile.size() - 1);
     }
 

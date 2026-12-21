@@ -1,0 +1,8 @@
+Letakkan file driver MySQL di folder ini.
+
+1. Unduh MySQL Connector/J dari https://dev.mysql.com/downloads/connector/j/
+   (pilih "Platform Independent", lalu ambil file .jar di dalam zip-nya).
+2. Salin file mysql-connector-j-x.x.x.jar ke folder lib ini.
+
+Tanpa file ini, permainan tetap bisa dimainkan sebagai Tamu,
+tetapi login, daftar, leaderboard, dan penyimpanan skor tidak berjalan.

@@ -5,10 +5,10 @@ import javax.swing.*;
 
 public class MenuPanel extends JPanel implements ActionListener {
     private GameFrame frame;
-    private JComboBox<Integer> pilihanBot = new JComboBox<>(new Integer[] { 1, 2, 3 });
+    private JComboBox<Integer> pilihanBot = new JComboBox<>(new Integer[]{1, 2, 3});
     private JButton tombolMulai = new JButton("Mulai Permainan");
     private JButton tombolPeringkat = new JButton("Peringkat");
-    private JButton tombolKeluar = new JButton("Keluar");
+    private JButton tombolKeluar = new JButton("Log Out");
 
     public MenuPanel(GameFrame frame) {
         this.frame = frame;
@@ -31,7 +31,7 @@ public class MenuPanel extends JPanel implements ActionListener {
         baris.add(pilihanBot);
         kotak.add(baris);
 
-        for (JButton b : new JButton[] { tombolMulai, tombolPeringkat, tombolKeluar }) {
+        for (JButton b : new JButton[]{tombolMulai, tombolPeringkat, tombolKeluar}) {
             b.setFont(Theme.TOMBOL);
             b.addActionListener(this);
             kotak.add(b);
@@ -46,7 +46,7 @@ public class MenuPanel extends JPanel implements ActionListener {
         } else if (e.getSource() == tombolPeringkat) {
             frame.showPage("LEADERBOARD");
         } else if (e.getSource() == tombolKeluar) {
-            System.exit(0);
+            frame.logout();
         }
     }
 }

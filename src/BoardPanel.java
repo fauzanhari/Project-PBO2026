@@ -9,6 +9,8 @@ public class BoardPanel extends JPanel implements ActionListener {
     private Game game;
     private JLabel labelGiliran = new JLabel();
     private JButton tombolUno = new JButton("UNO!");
+    private JButton tombolPause = new JButton("Pause");
+    private JButton tombolKeluar = new JButton("Keluar Pertandingan");
     private List<CardView> kartuTangan = new ArrayList<>();
 
     public BoardPanel(GameFrame frame) {
@@ -20,6 +22,10 @@ public class BoardPanel extends JPanel implements ActionListener {
         tombolUno.setFont(Theme.JUDUL);
         tombolUno.setBackground(Theme.KUNING);
         tombolUno.addActionListener(this);
+        tombolPause.setFont(Theme.TOMBOL);
+        tombolKeluar.setFont(Theme.TOMBOL);
+        tombolPause.addActionListener(this);
+        tombolKeluar.addActionListener(this);
     }
 
     public void setGame(Game game) {
@@ -33,9 +39,9 @@ public class BoardPanel extends JPanel implements ActionListener {
         Player sekarang = game.getCurrentPlayer();
         Player pemain = game.getPlayers().get(0);
 
-        // bagian atas: giliran dan jumlah kartu bot
+        // bagian atas: giliran dan jumlah kartu bot di kiri, tombol Pause dan Keluar di kanan
         JPanel atas = panelBening(new FlowLayout(FlowLayout.LEFT, 24, 0));
-        labelGiliran.setText("Giliran: " + sekarang.getName() + "    Warna aktif: " + game.getActiveColor());
+        labelGiliran.setText((game.isPaused() ? "[DIJEDA]  " : "") + "Giliran: " + sekarang.getName() + "    Warna aktif: " + game.getActiveColor());
         atas.add(labelGiliran);
         for (Player p : game.getPlayers()) {
             if (p instanceof BotPlayer) {
@@ -45,7 +51,14 @@ public class BoardPanel extends JPanel implements ActionListener {
                 atas.add(info);
             }
         }
-        add(atas, BorderLayout.NORTH);
+        JPanel tombolAtas = panelBening(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        tombolPause.setText(game.isPaused() ? "Lanjutkan" : "Pause");
+        tombolAtas.add(tombolPause);
+        tombolAtas.add(tombolKeluar);
+        JPanel barisAtas = panelBening(new BorderLayout());
+        barisAtas.add(atas, BorderLayout.WEST);
+        barisAtas.add(tombolAtas, BorderLayout.EAST);
+        add(barisAtas, BorderLayout.NORTH);
 
         // bagian tengah: kartu teratas dan tumpukan dek
         JPanel tengah = panelBening(new FlowLayout(FlowLayout.CENTER, 40, 60));
@@ -91,7 +104,7 @@ public class BoardPanel extends JPanel implements ActionListener {
     }
 
     public void onCardClicked(Card card) {
-        if (game.isGameOver() || !(game.getCurrentPlayer() instanceof HumanPlayer)) return;
+        if (game.isGameOver() || game.isPaused() || !(game.getCurrentPlayer() instanceof HumanPlayer)) return;
         HumanPlayer pemain = (HumanPlayer) game.getCurrentPlayer();
         if (card instanceof WildCard) {
             CardColor[] pilihan = {CardColor.MERAH, CardColor.KUNING, CardColor.HIJAU, CardColor.BIRU};
@@ -114,7 +127,7 @@ public class BoardPanel extends JPanel implements ActionListener {
     }
 
     public void onDeckClicked() {
-        if (game.isGameOver() || !(game.getCurrentPlayer() instanceof HumanPlayer)) return;
+        if (game.isGameOver() || game.isPaused() || !(game.getCurrentPlayer() instanceof HumanPlayer)) return;
         game.drawCard(game.getCurrentPlayer());
         lanjut();
     }
@@ -144,8 +157,25 @@ public class BoardPanel extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == tombolUno) {
+            if (game.isPaused()) return;
             game.getPlayers().get(0).sayUno();
             labelGiliran.setText(labelGiliran.getText() + "    UNO!");
+        } else if (e.getSource() == tombolPause) {
+            game.setPaused(!game.isPaused());   // tekan sekali jeda, tekan lagi lanjut
+            updateBoard();
+        } else if (e.getSource() == tombolKeluar) {
+            boolean jedaSebelumnya = game.isPaused();
+            game.setPaused(true);   // bot berhenti selama dialog terbuka
+            int jawab = JOptionPane.showConfirmDialog(this,
+                    "Yakin keluar dari pertandingan? Hasil pertandingan ini tidak disimpan.",
+                    "Keluar Pertandingan", JOptionPane.YES_NO_OPTION);
+            if (jawab == JOptionPane.YES_OPTION) {
+                game.stop();
+                frame.showPage("MENU");
+            } else {
+                game.setPaused(jedaSebelumnya);
+                updateBoard();
+            }
         }
     }
 }

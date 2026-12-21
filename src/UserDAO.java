@@ -7,7 +7,7 @@ public class UserDAO {
     public Integer login(String username, String password) {
         String sql = "SELECT id FROM users WHERE username = ? AND password_hash = ?";
         try (Connection conn = DatabaseConnection.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
+             PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);
             ps.setString(2, hashPassword(password));
             ResultSet rs = ps.executeQuery();
@@ -17,22 +17,23 @@ public class UserDAO {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return null;
+        return null;   // login gagal
     }
 
     public boolean register(String username, String password) {
         String sql = "INSERT INTO users (username, password_hash) VALUES (?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
+             PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);
             ps.setString(2, hashPassword(password));
             ps.executeUpdate();
             return true;
         } catch (SQLException e) {
-            return false;
+            return false;   // biasanya karena username sudah dipakai
         }
     }
 
+    // mengubah password menjadi kode SHA-256 berbentuk 64 huruf heksadesimal
     private String hashPassword(String password) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");

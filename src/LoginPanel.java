@@ -36,7 +36,7 @@ public class LoginPanel extends JPanel implements ActionListener {
         kotak.add(baris);
         kotak.add(tombolTamu);
 
-        for (JButton b : new JButton[] { tombolLogin, tombolDaftar, tombolTamu }) {
+        for (JButton b : new JButton[]{tombolLogin, tombolDaftar, tombolTamu}) {
             b.setFont(Theme.TOMBOL);
             b.addActionListener(this);
         }
@@ -63,8 +63,7 @@ public class LoginPanel extends JPanel implements ActionListener {
             } else if (new UserDAO().register(username, password)) {
                 JOptionPane.showMessageDialog(this, "Pendaftaran berhasil, silakan login.");
             } else {
-                JOptionPane.showMessageDialog(this,
-                        "Pendaftaran gagal. Username sudah dipakai atau database belum terhubung.");
+                JOptionPane.showMessageDialog(this, "Pendaftaran gagal. Username sudah dipakai atau database belum terhubung.");
             }
         } else if (e.getSource() == tombolTamu) {
             frame.setCurrentUser(null, "Tamu");

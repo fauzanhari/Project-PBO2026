@@ -5,18 +5,13 @@ import javax.swing.JComponent;
 public class CardView extends JComponent {
     private Card card;            // null berarti kartu tertutup (bagian belakang)
     private Image image;
-    private int angle;            // TODO: dipakai bila kartu ingin ditampilkan miring
     private Color tint;
     private boolean highlighted;
 
     public CardView(Card card) {
         this.card = card;
-        String path = namaFile();
-        if (!new java.io.File(path).exists()) {
-            System.err.println("File kartu tidak ditemukan: " + new java.io.File(path).getAbsolutePath());
-        }
-        this.image = new ImageIcon(path).getImage();
-        setPreferredSize(new Dimension(82, 128));
+        this.image = new ImageIcon(namaFile()).getImage();
+        setPreferredSize(new Dimension(82, 128)); //82 128
     }
 
     public Card getCard() { return card; }
@@ -39,9 +34,9 @@ public class CardView extends JComponent {
     }
 
     private String namaFile() {
-        String folder = "assets/cards/individual/";
+        String folder = "assets/cards/";
         if (card == null) {
-            return folder + "card back/card_back.png";
+            return folder + "card_back.png";
         }
         if (card instanceof WildCard) {
             return ((WildCard) card).isDrawFour() ? folder + "wild/4_plus.png" : folder + "wild/wild_card.png";

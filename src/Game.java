@@ -7,6 +7,8 @@ public class Game {
     private int direction;
     private CardColor activeColor;
     private Player winner;
+    private boolean paused;
+    private boolean stopped;
 
     public Game(List<Player> players) {
         this.players = players;
@@ -31,6 +33,8 @@ public class Game {
         currentIndex = 0;
         direction = 1;
         winner = null;
+        paused = false;
+        stopped = false;
     }
 
     public boolean playCard(Player player, Card card) {
@@ -91,6 +95,12 @@ public class Game {
     public Player getCurrentPlayer() { return players.get(currentIndex); }
     public Card getTopCard() { return deck.getTopDiscard(); }
     public boolean isGameOver() { return winner != null; }
+
+    // jeda dan keluar pertandingan
+    public void setPaused(boolean paused) { this.paused = paused; }
+    public boolean isPaused() { return paused; }
+    public void stop() { stopped = true; }
+    public boolean isStopped() { return stopped; }
     public Player getWinner() { return winner; }
 
     public int calculateScore() {

@@ -24,7 +24,7 @@ public class LeaderboardPanel extends JPanel implements ActionListener {
         add(new JScrollPane(tabel), BorderLayout.CENTER);
 
         JPanel bawah = new JPanel();
-        for (JButton b : new JButton[] { tombolRiwayat, tombolKembali }) {
+        for (JButton b : new JButton[]{tombolRiwayat, tombolKembali}) {
             b.setFont(Theme.TOMBOL);
             b.addActionListener(this);
             bawah.add(b);
@@ -33,7 +33,7 @@ public class LeaderboardPanel extends JPanel implements ActionListener {
     }
 
     public void loadData() {
-        DefaultTableModel model = new DefaultTableModel(new String[] { "Username", "Menang", "Total Skor" }, 0);
+        DefaultTableModel model = new DefaultTableModel(new String[]{"Username", "Menang", "Total Skor"}, 0);
         for (Object[] baris : new MatchDAO().getLeaderboard()) {
             model.addRow(baris);
         }
@@ -50,7 +50,7 @@ public class LeaderboardPanel extends JPanel implements ActionListener {
                 JOptionPane.showMessageDialog(this, "Riwayat hanya tersedia untuk pengguna terdaftar.");
                 return;
             }
-            DefaultTableModel model = new DefaultTableModel(new String[] { "Waktu", "Jumlah Bot", "Skor", "Hasil" }, 0);
+            DefaultTableModel model = new DefaultTableModel(new String[]{"Waktu", "Jumlah Bot", "Skor", "Hasil"}, 0);
             for (Object[] baris : new MatchDAO().getHistory(id)) {
                 model.addRow(baris);
             }

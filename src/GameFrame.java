@@ -1,4 +1,6 @@
 import java.awt.CardLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
@@ -18,7 +20,13 @@ public class GameFrame extends JFrame {
     public GameFrame() {
         setTitle("UNO Game");
         setSize(1100, 720);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                confirmExit();
+            }
+        });
         setLocationRelativeTo(null);
         mainPanel.add(loginPanel, "LOGIN");
         mainPanel.add(menuPanel, "MENU");
@@ -44,6 +52,27 @@ public class GameFrame extends JFrame {
         return currentUserId;
     }
 
+    public void logout() {
+        int jawab = JOptionPane.showConfirmDialog(this, "Yakin ingin log out?", "Log Out", JOptionPane.YES_NO_OPTION);
+        if (jawab == JOptionPane.YES_OPTION) {
+            setCurrentUser(null, null);
+            showPage("LOGIN");
+        }
+    }
+
+    public void confirmExit() {
+        boolean jedaSebelumnya = game != null && game.isPaused();
+        if (game != null) game.setPaused(true);   // bot berhenti selama dialog terbuka
+        int jawab = JOptionPane.showConfirmDialog(this, "Yakin ingin keluar?", "Keluar", JOptionPane.YES_NO_OPTION);
+        if (jawab == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
+        if (game != null) {
+            game.setPaused(jedaSebelumnya);
+            refreshView();
+        }
+    }
+
     public void startGame(int botCount) {
         List<Player> players = new ArrayList<>();
         players.add(new HumanPlayer(currentUsername, currentUserId));
@@ -61,7 +90,7 @@ public class GameFrame extends JFrame {
     }
 
     public void runBotTurn() {
-        if (!game.isGameOver() && game.getCurrentPlayer() instanceof BotPlayer) {
+        if (!game.isGameOver() && !game.isStopped() && game.getCurrentPlayer() instanceof BotPlayer) {
             new BotTurnWorker(game, this).execute();
         }
     }
